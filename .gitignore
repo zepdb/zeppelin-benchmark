@@ -1,0 +1,31 @@
+# Build
+/target
+**/*.rs.bk
+
+# Run data & results
+/results/
+*.json
+!Cargo.lock
+
+# Deploy state
+deploy/.state/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+.venv/
