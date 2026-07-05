@@ -1,0 +1,20 @@
+target = "http://localhost:8080"
+scenario = "query_latency"
+vectors = 1_000
+dimensions = 128
+concurrency = 4
+duration = 10
+dataset = "random"
+batch_size = 250
+top_k = 10
+
+[profiles.dev]
+vectors = 10_000
+concurrency = 16
+duration = 30
+
+[profiles.hot]
+vectors = 100_000
+concurrency = 64
+duration = 120
+

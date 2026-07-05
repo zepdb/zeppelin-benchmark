@@ -109,7 +109,10 @@ async fn run_sustained_queries(
     (total, hist)
 }
 
-pub async fn run(args: &Args, client: &dyn BenchClient) -> Result<serde_json::Value, anyhow::Error> {
+pub async fn run(
+    args: &Args,
+    client: &dyn BenchClient,
+) -> Result<serde_json::Value, anyhow::Error> {
     let scale = args.vectors;
     let ns = format!("bench-scale-{scale}-{}", rand::random::<u32>());
 
@@ -119,7 +122,10 @@ pub async fn run(args: &Args, client: &dyn BenchClient) -> Result<serde_json::Va
         .map_err(|e| anyhow::anyhow!(e))?;
 
     // ── Phase 1: Ingest with progress windows ──────────────────────────────
-    eprintln!("  Phase 1: Ingesting {scale} vectors in batches of {}...", args.batch_size);
+    eprintln!(
+        "  Phase 1: Ingesting {scale} vectors in batches of {}...",
+        args.batch_size
+    );
     let window_size = 10_000.max(scale / 10); // snapshot every 10K or 10% of total
     let ingest_start = Instant::now();
     let mut window_start = Instant::now();
@@ -225,7 +231,10 @@ pub async fn run(args: &Args, client: &dyn BenchClient) -> Result<serde_json::Va
 
         if is_stabilized(&poll_p50s) {
             stabilized = true;
-            eprintln!("    Stabilized after {:.1}s", compact_start.elapsed().as_secs_f64());
+            eprintln!(
+                "    Stabilized after {:.1}s",
+                compact_start.elapsed().as_secs_f64()
+            );
             break;
         }
     }

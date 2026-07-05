@@ -1,0 +1,10 @@
+# Set seed_file in a local untracked config or pass --seed-file explicitly.
+dataset = "d1_primary"
+query_mode = "all"
+nprobe = "16"
+top_k = 10
+
+[profiles.smoke]
+query_mode = "centroid"
+nprobe = "8"
+

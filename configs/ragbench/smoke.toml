@@ -1,0 +1,15 @@
+dataset = "dbpedia100k"
+data_dir = "data"
+nprobe = "16"
+query_limit = "10"
+query_offset = 0
+top_k = 10
+out_prefix = "smoke"
+
+[profiles.dev]
+query_limit = "100"
+nprobe = "8,16"
+
+[profiles.hot]
+query_limit = "1000"
+nprobe = "8,16,128"

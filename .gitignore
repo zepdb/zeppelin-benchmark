@@ -5,6 +5,7 @@
 # Run data & results
 /results/
 *.json
+!adapters/**/*.json
 !Cargo.lock
 
 # Deploy state

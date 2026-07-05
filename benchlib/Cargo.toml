@@ -1,0 +1,17 @@
+[package]
+name = "benchlib"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared support code for Zeppelin benchmark harnesses"
+
+[dependencies]
+async-trait.workspace = true
+bytes.workspace = true
+dashmap.workspace = true
+futures.workspace = true
+object_store.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+zeppelin.workspace = true
+

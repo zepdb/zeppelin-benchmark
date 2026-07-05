@@ -1,0 +1,26 @@
+dataset = "dbpedia100k"
+data_dir = "data"
+out_prefix = "smoke"
+nprobe = 16
+workers = 2
+query_offset = 0
+warmup_queries = 2
+serial_queries = 5
+concurrent_queries = 10
+retrieval_top_k = 100
+manifest_cache_ttl_ms = 500
+allow_warm_clusters = true
+
+[profiles.dev]
+workers = 8
+warmup_queries = 20
+serial_queries = 200
+concurrent_queries = 500
+allow_warm_clusters = false
+
+[profiles.hot]
+workers = 16
+warmup_queries = 50
+serial_queries = 500
+concurrent_queries = 2_000
+allow_warm_clusters = false

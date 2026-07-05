@@ -39,7 +39,10 @@ fn submit_query<'a>(
     })
 }
 
-pub async fn run(args: &Args, client: &dyn BenchClient) -> Result<serde_json::Value, anyhow::Error> {
+pub async fn run(
+    args: &Args,
+    client: &dyn BenchClient,
+) -> Result<serde_json::Value, anyhow::Error> {
     let ns = format!("bench-qthru-{}", rand::random::<u32>());
 
     client
@@ -75,7 +78,13 @@ pub async fn run(args: &Args, client: &dyn BenchClient) -> Result<serde_json::Va
         if start.elapsed() >= duration {
             break;
         }
-        pending.push(submit_query(client, &ns, args.dimensions, args.top_k, args.nprobe));
+        pending.push(submit_query(
+            client,
+            &ns,
+            args.dimensions,
+            args.top_k,
+            args.nprobe,
+        ));
     }
 
     // Drive concurrent queries
@@ -91,7 +100,13 @@ pub async fn run(args: &Args, client: &dyn BenchClient) -> Result<serde_json::Va
         }
 
         if start.elapsed() < duration {
-            pending.push(submit_query(client, &ns, args.dimensions, args.top_k, args.nprobe));
+            pending.push(submit_query(
+                client,
+                &ns,
+                args.dimensions,
+                args.top_k,
+                args.nprobe,
+            ));
         }
     }
 

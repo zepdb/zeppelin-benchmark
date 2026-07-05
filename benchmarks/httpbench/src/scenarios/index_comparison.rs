@@ -12,7 +12,10 @@ use crate::datasets;
 use crate::results;
 use crate::Args;
 
-pub async fn run(args: &Args, client: &dyn BenchClient) -> Result<serde_json::Value, anyhow::Error> {
+pub async fn run(
+    args: &Args,
+    client: &dyn BenchClient,
+) -> Result<serde_json::Value, anyhow::Error> {
     let index_types = ["none", "scalar", "product"];
     let n_queries = 200;
     let mut comparison = Vec::new();

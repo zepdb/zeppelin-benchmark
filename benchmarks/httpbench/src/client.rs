@@ -53,11 +53,8 @@ pub trait BenchClient: Send + Sync {
 
     async fn upsert(&self, namespace: &str, vectors: &[Vector]) -> Result<(), String>;
 
-    async fn query(
-        &self,
-        namespace: &str,
-        request: &QueryRequest,
-    ) -> Result<QueryResponse, String>;
+    async fn query(&self, namespace: &str, request: &QueryRequest)
+        -> Result<QueryResponse, String>;
 
     async fn delete_namespace(&self, name: &str) -> Result<(), String>;
 
@@ -99,9 +96,7 @@ impl BenchClient for ZeppelinClient {
 
         // Merge extra fields (e.g. full_text_search config)
         if let Some(extra) = extra {
-            if let (Some(base_map), Some(extra_map)) =
-                (body.as_object_mut(), extra.as_object())
-            {
+            if let (Some(base_map), Some(extra_map)) = (body.as_object_mut(), extra.as_object()) {
                 for (k, v) in extra_map {
                     base_map.insert(k.clone(), v.clone());
                 }
@@ -128,7 +123,10 @@ impl BenchClient for ZeppelinClient {
         let body = serde_json::json!({ "vectors": vectors });
         let resp = self
             .http
-            .post(format!("{}/v1/namespaces/{}/vectors", self.base_url, namespace))
+            .post(format!(
+                "{}/v1/namespaces/{}/vectors",
+                self.base_url, namespace
+            ))
             .json(&body)
             .send()
             .await
@@ -149,7 +147,10 @@ impl BenchClient for ZeppelinClient {
     ) -> Result<QueryResponse, String> {
         let resp = self
             .http
-            .post(format!("{}/v1/namespaces/{}/query", self.base_url, namespace))
+            .post(format!(
+                "{}/v1/namespaces/{}/query",
+                self.base_url, namespace
+            ))
             .json(request)
             .send()
             .await

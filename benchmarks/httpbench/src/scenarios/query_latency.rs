@@ -40,7 +40,10 @@ fn submit_query<'a>(
     })
 }
 
-pub async fn run(args: &Args, client: &dyn BenchClient) -> Result<serde_json::Value, anyhow::Error> {
+pub async fn run(
+    args: &Args,
+    client: &dyn BenchClient,
+) -> Result<serde_json::Value, anyhow::Error> {
     let ns = format!("bench-qlat-{}", rand::random::<u32>());
 
     client
@@ -74,7 +77,13 @@ pub async fn run(args: &Args, client: &dyn BenchClient) -> Result<serde_json::Va
         // Seed the pipeline up to concurrency level
         let mut submitted = 0usize;
         while submitted < concurrency.min(n_queries) {
-            pending.push(submit_query(client, &ns, args.dimensions, args.top_k, args.nprobe));
+            pending.push(submit_query(
+                client,
+                &ns,
+                args.dimensions,
+                args.top_k,
+                args.nprobe,
+            ));
             submitted += 1;
         }
 
@@ -87,7 +96,13 @@ pub async fn run(args: &Args, client: &dyn BenchClient) -> Result<serde_json::Va
 
             // Submit more until we've queued all n_queries
             if submitted < n_queries {
-                pending.push(submit_query(client, &ns, args.dimensions, args.top_k, args.nprobe));
+                pending.push(submit_query(
+                    client,
+                    &ns,
+                    args.dimensions,
+                    args.top_k,
+                    args.nprobe,
+                ));
                 submitted += 1;
             }
         }

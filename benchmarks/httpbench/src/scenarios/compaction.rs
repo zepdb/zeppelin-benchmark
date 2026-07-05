@@ -11,7 +11,10 @@ use crate::datasets;
 use crate::results;
 use crate::Args;
 
-pub async fn run(args: &Args, client: &dyn BenchClient) -> Result<serde_json::Value, anyhow::Error> {
+pub async fn run(
+    args: &Args,
+    client: &dyn BenchClient,
+) -> Result<serde_json::Value, anyhow::Error> {
     let ns = format!("bench-compact-{}", rand::random::<u32>());
 
     client

@@ -246,7 +246,7 @@ cmd_launch() {
     echo "SSH:     ./deploy/ec2-bench.sh ssh"
     echo ""
     echo "Run benchmarks:"
-    echo "  cargo run -- --target http://$ip:8080 --scenario ingest"
+    echo "  cargo run -p httpbench --bin httpbench_eval -- --target http://$ip:8080 --scenario ingest"
 }
 
 cmd_status() {

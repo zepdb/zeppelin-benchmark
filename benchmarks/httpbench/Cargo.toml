@@ -1,0 +1,25 @@
+[package]
+name = "httpbench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "HTTP system benchmarks for Zeppelin"
+
+[[bin]]
+name = "httpbench_eval"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+clap.workspace = true
+futures.workspace = true
+hdrhistogram.workspace = true
+rand.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+toml.workspace = true
+

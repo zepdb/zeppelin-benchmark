@@ -6,11 +6,7 @@ use std::collections::HashMap;
 use crate::client::Vector;
 
 /// Generate random vectors with optional attributes.
-pub fn random_vectors(
-    n: usize,
-    dim: usize,
-    with_attributes: bool,
-) -> Vec<Vector> {
+pub fn random_vectors(n: usize, dim: usize, with_attributes: bool) -> Vec<Vector> {
     let mut rng = rand::thread_rng();
     let categories = ["electronics", "books", "clothing", "sports", "food"];
 
@@ -62,13 +58,51 @@ pub fn random_documents(n: usize, dim: usize) -> Vec<Vector> {
     let mut rng = rand::thread_rng();
 
     let words = [
-        "the", "quick", "brown", "fox", "jumps", "over", "lazy", "dog",
-        "vector", "search", "engine", "database", "index", "query", "fast",
-        "performance", "benchmark", "storage", "cloud", "native", "distributed",
-        "system", "machine", "learning", "neural", "network", "embedding",
-        "cluster", "retrieval", "ranking", "relevance", "similarity", "algorithm",
-        "optimization", "parallel", "concurrent", "memory", "cache", "scalable",
-        "efficient", "real", "time", "streaming", "batch", "processing",
+        "the",
+        "quick",
+        "brown",
+        "fox",
+        "jumps",
+        "over",
+        "lazy",
+        "dog",
+        "vector",
+        "search",
+        "engine",
+        "database",
+        "index",
+        "query",
+        "fast",
+        "performance",
+        "benchmark",
+        "storage",
+        "cloud",
+        "native",
+        "distributed",
+        "system",
+        "machine",
+        "learning",
+        "neural",
+        "network",
+        "embedding",
+        "cluster",
+        "retrieval",
+        "ranking",
+        "relevance",
+        "similarity",
+        "algorithm",
+        "optimization",
+        "parallel",
+        "concurrent",
+        "memory",
+        "cache",
+        "scalable",
+        "efficient",
+        "real",
+        "time",
+        "streaming",
+        "batch",
+        "processing",
     ];
 
     (0..n)
@@ -100,8 +134,7 @@ pub fn random_documents(n: usize, dim: usize) -> Vec<Vector> {
 pub fn load_fvecs(path: &str, max_vectors: usize) -> Result<Vec<Vec<f32>>, String> {
     use std::io::Read;
 
-    let mut file =
-        std::fs::File::open(path).map_err(|e| format!("failed to open {path}: {e}"))?;
+    let mut file = std::fs::File::open(path).map_err(|e| format!("failed to open {path}: {e}"))?;
 
     let mut vectors = Vec::new();
     let mut dim_buf = [0u8; 4];

@@ -1,0 +1,24 @@
+[package]
+name = "qpsbench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Closed-loop QPS and latency benchmark for Zeppelin"
+
+[[bin]]
+name = "qpsbench_eval"
+path = "src/main.rs"
+
+[dependencies]
+benchlib = { path = "../../benchlib" }
+async-trait.workspace = true
+bytes.workspace = true
+futures.workspace = true
+object_store.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+toml.workspace = true
+uuid.workspace = true
+zeppelin.workspace = true

@@ -1,0 +1,15 @@
+[
+  {
+    "name": "zeppelin-default",
+    "engine": "zeppelin",
+    "connection_params": { "port": 8080 },
+    "collection_params": {},
+    "search_params": [
+      { "parallel": 8, "config": { "nprobe": 8 } },
+      { "parallel": 8, "config": { "nprobe": 16 } },
+      { "parallel": 8, "config": { "nprobe": 32 } },
+      { "parallel": 8, "config": { "nprobe": 64 } }
+    ],
+    "upload_params": { "parallel": 8, "batch_size": 1000 }
+  }
+]

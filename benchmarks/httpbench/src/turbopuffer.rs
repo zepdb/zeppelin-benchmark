@@ -67,10 +67,7 @@ impl BenchClient for TurbopufferClient {
 
         let resp = self
             .http
-            .post(format!(
-                "{}/v1/vectors/{}",
-                self.base_url, namespace
-            ))
+            .post(format!("{}/v1/vectors/{}", self.base_url, namespace))
             .header("Authorization", self.auth_header())
             .json(&body)
             .send()
@@ -106,10 +103,7 @@ impl BenchClient for TurbopufferClient {
 
         let resp = self
             .http
-            .post(format!(
-                "{}/v1/vectors/{}/query",
-                self.base_url, namespace
-            ))
+            .post(format!("{}/v1/vectors/{}/query", self.base_url, namespace))
             .header("Authorization", self.auth_header())
             .json(&body)
             .send()
@@ -147,10 +141,7 @@ impl BenchClient for TurbopufferClient {
     async fn delete_namespace(&self, namespace: &str) -> Result<(), String> {
         let resp = self
             .http
-            .delete(format!(
-                "{}/v1/vectors/{}",
-                self.base_url, namespace
-            ))
+            .delete(format!("{}/v1/vectors/{}", self.base_url, namespace))
             .header("Authorization", self.auth_header())
             .send()
             .await
